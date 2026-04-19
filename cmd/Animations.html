@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤقت الإنجاز الأكاديمي | معهد أبو قير</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f1f5f9; }
+        
+        .timer-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-btn.active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .timer-display {
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: -2px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .timer-running { animation: pulse 2s infinite ease-in-out; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">مؤقت الإنجاز الذكي</h1>
+                <p class="text-slate-500 text-sm">إدارة وقت المكتبة والتحصيل الدراسي - أبو قير</p>
+            </div>
+            <i class="fa-solid fa-stopwatch text-4xl text-blue-600"></i>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- مؤقت التركيز -->
+            <div class="md:col-span-2 timer-card p-8 text-center relative overflow-hidden">
+                <!-- شريط التقدم الخلفي -->
+                <div id="progressBar" class="absolute bottom-0 right-0 h-1 bg-blue-500 transition-all duration-1000" style="width: 100%;"></div>
+
+                <!-- أزرار الأوضاع -->
+                <div class="flex justify-center gap-2 mb-8">
+                    <button onclick="setMode('study', 45)" class="mode-btn active px-4 py-2 rounded-full text-sm font-bold border transition">مذاكرة (45د)</button>
+                    <button onclick="setMode('read', 30)" class="mode-btn px-4 py-2 rounded-full text-sm font-bold border transition">قراءة كتاب (30د)</button>
+                    <button onclick="setMode('task', 15)" class="mode-btn px-4 py-2 rounded-full text-sm font-bold border transition">إنهاء مهمة (15د)</button>
+                </div>
+
+                <!-- عرض الوقت -->
+                <div id="timerDisplay" class="timer-display text-8xl font-black text-slate-800 mb-8">45:00</div>
+
+                <!-- أدوات التحكم -->
+                <div class="flex justify-center gap-4">
+                    <button id="startBtn" onclick="toggleTimer()" class="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl hover:bg-blue-700 shadow-lg transition">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <button onclick="resetTimer()" class="w-16 h-16 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-2xl hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+
+                <p id="currentActionText" class="mt-6 text-slate-400 text-sm">جاهز لبدء جلسة المذاكرة؟</p>
+            </div>
+
+            <!-- سجل الإنجاز -->
+            <div class="timer-card p-6 bg-slate-50 border border-slate-200">
+                <h3 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-blue-500"></i> سجل الجلسات
+                </h3>
+                <div id="sessionHistory" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                    <!-- سيمتلئ بالجافاسكريبت -->
+                    <p class="text-xs text-slate-400 text-center py-10">لا يوجد جلسات مسجلة اليوم</p>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-slate-200 text-center">
+                    <p class="text-xs text-slate-500">إجمالي وقت الإنجاز اليوم</p>
+                    <p id="totalTime" class="text-xl font-bold text-blue-600">0 دقيقة</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- صوت التنبيه (Hidden) -->
+    <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+    <script>
+        let timer;
+        let timeLeft = 45 * 60; // 45 minutes default
+        let totalMinutesToday = 0;
+        let isRunning = false;
+        let currentMode = 'مذاكرة';
+        let initialTime = 45 * 60;
+
+        const display = document.getElementById('timerDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const progressBar = document.getElementById('progressBar');
+        const historyList = document.getElementById('sessionHistory');
+
+        function updateDisplay() {
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            display.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            // تحديث شريط التقدم
+            const percentage = (timeLeft / initialTime) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function setMode(mode, mins) {
+            clearInterval(timer);
+            isRunning = false;
+            startBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            document.getElementById('timerDisplay').classList.remove('timer-running');
+
+            timeLeft = mins * 60;
+            initialTime = timeLeft;
+            
+            // تحديث العناوين والأزرار
+            if(mode === 'study') currentMode = 'مذاكرة';
+            if(mode === 'read') currentMode = 'قراءة كتاب';
+            if(mode === 'task') currentMode = 'إنهاء مهمة';
+
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('currentActionText').innerText = `تم اختيار وضع ${currentMode}`;
+            updateDisplay();
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                clearInterval(timer);
+                startBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                document.getElementById('timerDisplay').classList.remove('timer-running');
+            } else {
+                startBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                document.getElementById('timerDisplay').classList.add('timer-running');
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        completeSession();
+                    }
+                }, 1000);
+            }
+            isRunning = !isRunning;
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            isRunning = false;
+            timeLeft = initialTime;
+            startBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            document.getElementById('timerDisplay').classList.remove('timer-running');
+            updateDisplay();
+        }
+
+        function completeSession() {
+            document.getElementById('alarmSound').play();
+            saveToHistory(currentMode, Math.floor(initialTime / 60));
+            resetTimer();
+            alert(`أحسنت! لقد أتممت جلسة ${currentMode} بنجاح.`);
+        }
+
+        function saveToHistory(mode, mins) {
+            if(historyList.innerHTML.includes('لا يوجد جلسات')) historyList.innerHTML = '';
+            
+            const now = new Date();
+            const timeStr = now.getHours() + ':' + now.getMinutes().toString().padStart(2, '0');
+            
+            const item = document.createElement('div');
+            item.className = 'bg-white p-3 rounded-lg shadow-sm border-r-4 border-blue-500 flex justify-between items-center text-xs';
+            item.innerHTML = `
+                <div>
+                    <p class="font-bold text-slate-700">${mode}</p>
+                    <p class="text-slate-400">${timeStr}</p>
+                </div>
+                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded font-bold">${mins} د</span>
+            `;
+            
+            historyList.prepend(item);
+            
+            totalMinutesToday += mins;
+            document.getElementById('totalTime').innerText = `${totalMinutesToday} دقيقة`;
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>

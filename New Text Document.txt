@@ -1,0 +1,59 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تحميل Database System Concepts</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .btn {
+            display: block;
+            margin: 15px 0;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .back {
+            margin-top: 20px;
+            display: inline-block;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Database System Concepts</h1>
+    <p>اختر سيرفر التحميل:</p>
+
+    <a href="https://cdn.bookey.app/files/pdf/book/en/database-system-concepts.pdf" target="_blank" class="btn">📥 Google Drive</a>
+    <a href="YOUR_MEGA_LINK" target="_blank" class="btn">📥 Mega</a>
+    <a href="YOUR_MEDIAFIRE_LINK" target="_blank" class="btn">📥 MediaFire</a>
+
+    <a href="index.html" class="back">⬅ الرجوع للصفحة الرئيسية</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<!-- saved from url=(0342)file:///D:/IT/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AE%D8%B1%D8%AC/ERP%20System%20AHI/ERP%20System%20AHI%20%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A1%20%D8%A7%D9%84%D9%86%D8%B8%D8%B1%D9%8A/AHI/ERP%20SYSTEM%20IT%20AHI%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D9%86%D8%B8%D9%85%20%D9%88%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/library.html -->
+<html lang="ar"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات المكتبة - استعارة الكتب</title>
+<style>
+    /* === عام === */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    padding: 20px;
+    direction: rtl;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #1a202c;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* === جدول المكتبة === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #4CAF50;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+tbody tr:hover {
+    background-color: #e6f2ff;
+    transition: 0.3s;
+}
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+select:hover {
+    border-color: #4CAF50;
+}
+
+/* === Responsive للهواتف === */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    th {
+        display: none;
+    }
+    tr {
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        padding: 10px;
+        background-color: #fff;
+    }
+    td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        font-weight: bold;
+        color: #4CAF50;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>خدمات المكتبة - استعارة الكتب</h1>
+
+<select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select><table id="libraryTable">
+    <thead>
+        <tr>
+            <th>رقم الكتاب</th>
+            <th>عنوان الكتاب</th>
+            <th>المؤلف/المؤلفون</th>
+            <th>القسم / التخصص</th>
+            <th>المستوى</th>
+            <th>حالة الكتاب</th>
+            <th>تاريخ الاستعارة</th>
+            <th>تاريخ الإرجاع المتوقع</th>
+            <th>المستعير</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Artificial Intelligence: A Modern Approach</td>
+            <td>Stuart Russell, Peter Norvig</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>محمد</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Machine Learning</td>
+            <td>Tom M. Mitchell</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح">متاح</option>
+                    <option value="مستعير" selected="">مستعير</option>
+                </select>
+            </td>
+            <td>25-02-2026</td>
+            <td>10-03-2026</td>
+            <td>أحمد علي</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Deep Learning</td>
+            <td>Ian Goodfellow, Yoshua Bengio, Aaron Courville</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>محمود</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Database Management Systems</td>
+            <td>Raghu Ramakishnan- johannes Gehrke</td>
+            <td>نظم قواعد البيانات</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>جمال</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Fundamentals of Database System </td>
+            <td>Ramez Elmari - Shamkant B , Navathe</td>
+            <td>نظم قواعد البيانات</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>طاهر</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Database System Concepts</td>
+            <td>Abraham Silberschatz - Heny F , Korth - S Sudarshan </td>
+            <td>نظم قواعد البيانات</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>شريف</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>Software Engineering</td>
+            <td>Ian Sommerville</td>
+            <td>هندسة البرمجيات</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>رنا</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>Software Engineering: A Practitioner's Approach</td>
+            <td>Roger S. Pressman - Bruce R. Maxim</td>
+            <td>هندسة البرمجيات</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>أروي</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>Artificial Intelligence: A Modern Approach</td>
+            <td>Stuart Russell, Peter Norvig</td>
+            <td>هندسة البرمجيات</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>نورهان</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>Clean Code</td>
+            <td>Robert C. Martin</td>
+            <td>أمن المعلومات</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>نور</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>Cryptography and Network Security</td>
+            <td>William Stallings</td>
+            <td>أمن المعلومات</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>جنه</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>Computer Security: Principles and Practice</td>
+            <td>William Stallings - Lawrie Brown</td>
+            <td>أمن المعلومات</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>ورده</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>The Web Application Hacker's Handbook</td>
+            <td>Dafydd Stuttard - Marcus Pinto</td>
+            <td>أمن المعلومات</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>أحمد</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>Epic Content Marketing</td>
+            <td>Joe Pulizzi</td>
+            <td>التسويق الرقمي</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>محمود</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>Jab, Jab, Jab, Right Hook</td>
+            <td>Gary Vaynerchuk</td>
+            <td>التسويق الرقمي</td>
+            <td>متوسط </td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>كمال</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>Applied Statistics and Probability for Engineers</td>
+            <td>Douglas C. Montgomery</td>
+            <td>الإحصاء التطبيقي</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>كامل</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>Applied Linear Statistical Models</td>
+            <td>John Neter, Michael H. Kutner, Christopher J. Nachtsheim, William Li</td>
+            <td>الإحصاء التطبيقي</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+                
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>جميله</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>Practical Statistics for Data Scientists</td>
+            <td>Peter Bruce &amp; Andrew Bruce</td>
+            <td>الإحصاء التطبيقي</td>
+            <td>متوسط</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>شرين</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>Get Rich Click!</td>
+            <td>Marc Ostrofsky</td>
+            <td>التسويق الرقمي </td>
+            <td> متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>مروه</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>Artificial Intelligence: A Modern Approach</td>
+            <td>Stuart Russell, Peter Norvig</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>ممتاز</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected="">متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>١‏/٣‏/٢٠٢٦</td>
+            <td>١٥‏/٣‏/٢٠٢٦</td>
+            <td>هنا</td>
+        </tr>
+        <tr>
+                
+           
+        <!-- أضف باقي الكتب بنفس الشكل -->
+    </tr></tbody>
+</table>
+
+<script>
+function updateStatus(selectElement) {
+    const row = selectElement.parentElement.parentElement;
+    const status = selectElement.value;
+
+    if (status === "مستعير") {
+        const today = new Date();
+        const returnDate = new Date();
+        returnDate.setDate(today.getDate() + 14); // فترة استعارة افتراضية 14 يوم
+        row.cells[6].innerText = today.toLocaleDateString('ar-EG');
+        row.cells[7].innerText = returnDate.toLocaleDateString('ar-EG');
+        row.cells[8].innerText = prompt("أدخل اسم المستعير:");
+    } else {
+        row.cells[6].innerText = "-";
+        row.cells[7].innerText = "-";
+        row.cells[8].innerText = "-";
+    }
+}
+</script>
+
+
+</body></html>

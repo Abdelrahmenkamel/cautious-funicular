@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد الذكي - مكتبة أبو قير</title>
+
+<style>
+body{
+    font-family: 'Tajawal', sans-serif;
+    background:#0a0e27;
+    color:white;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chat-container{
+    width:90%;
+    max-width:700px;
+    background:#151b3d;
+    border-radius:15px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 0 30px rgba(0,212,255,0.3);
+}
+
+.chat-header{
+    padding:20px;
+    background:linear-gradient(135deg,#00d4ff,#a855f7);
+    font-weight:bold;
+    font-size:18px;
+}
+
+.chat-messages{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.message{
+    margin-bottom:15px;
+    padding:12px 15px;
+    border-radius:10px;
+    max-width:80%;
+}
+
+.user{
+    background:#00d4ff;
+    color:black;
+    margin-left:auto;
+}
+
+.bot{
+    background:#2b3566;
+}
+
+.chat-input{
+    display:flex;
+    border-top:1px solid #333;
+}
+
+.chat-input input{
+    flex:1;
+    padding:15px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.chat-input button{
+    padding:15px 25px;
+    border:none;
+    background:#a855f7;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        🤖 المساعد الذكي - AI Library Assistant
+        
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+            مرحباً 👋 أنا مساعد المكتبة الذكي. كيف يمكنني مساعدتك؟
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="اكتب سؤالك هنا...">
+        <button onclick="sendMessage()">إرسال</button>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+    if(message === "") return;
+
+    const chat = document.getElementById("chatMessages");
+
+    const userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = message;
+    chat.appendChild(userMsg);
+
+    input.value = "";
+
+    setTimeout(()=>{
+        const botMsg = document.createElement("div");
+        botMsg.className = "message bot";
+        botMsg.innerText = generateResponse(message);
+        chat.appendChild(botMsg);
+        chat.scrollTop = chat.scrollHeight;
+    },800);
+}
+
+function generateResponse(message){
+    if(message.includes("كتاب")){
+        return "📚 يمكنك تصفح صفحة المقتنيات للبحث عن الكتب.";
+    }
+    if(message.includes("حجز")){
+        return "🏢 يمكنك حجز القاعات من صفحة حجز القاعات.";
+    }
+    if(message.includes("قواعد البيانات")){
+        return "💾 لدينا عدة مراجع قوية في نظم قواعد البيانات.";
+    }
+    if(message.includes("اروي بشر")){
+        return "  👩‍⚕️👩‍💻دكتوره و مهندسة شبكات وبرمجيات ";
+    }
+    if(message.includes("عبدالرحمن كمال")){
+        return "مهندس برمجيات و شبكات خريج نظم معلومات ابوقير   👨‍🎓👨‍💻🦅2026";
+    }
+    if(message.includes("نظم معلومات ابوقير")){
+        return "نظم معلومات أبو قير  تدعم العملية التعليمية والبحث العلمي من خلال توفير مصادر معرفية متنوعة في مجالات الذكاء الاصطناعي، هندسة البرمجيات، أمن المعلومات، التسويق الرقمي، والإحصاء التطبيقي. كما توفر خدمات استعارة الكتب، البحث العلمي، والمساعد الذكي.💻🏫";
+    }
+    return "🤖 شكراً لسؤالك! سيتم تطوير النظام لربطه بـ ChatGPT API قريباً.";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المعلومات أبو قير العليا  | أبو قير للمكتبات للعلوم التجارية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #151b3d;
+            --accent-cyan: #00d4ff;
+            --accent-orange: #ff9f43;
+            --accent-purple: #a855f7;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==================== PAGE TRANSITION SYSTEM ==================== */
+        
+        /* Page Container */
+        .page-container {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            z-index: 1;
+            padding: 100px 50px 50px;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Transition Effects */
+        .transition-fade .page {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .transition-fade .page:not(.active) {
+            transform: scale(0.95);
+        }
+
+        .transition-slide-up .page {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+        }
+
+        .transition-slide-up .page:not(.active) {
+            transform: translateY(100%);
+        }
+
+        .transition-slide-down .page {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+        }
+
+        .transition-slide-down .page:not(.active) {
+            transform: translateY(-100%);
+        }
+
+        .transition-slide-left .page {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+        }
+
+        .transition-slide-left .page:not(.active) {
+            transform: translateX(-100%);
+        }
+
+        .transition-3d-flip .page {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+        }
+
+        .transition-3d-flip .page:not(.active) {
+            transform: rotateY(90deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .transition-zoom .page {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+        }
+
+        .transition-zoom .page:not(.active) {
+            transform: scale(1.2);
+            opacity: 0;
+        }
+
+        .transition-curtain .page {
+            transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            clip-path: inset(0 0 0 0);
+        }
+
+        .transition-curtain .page:not(.active) {
+            clip-path: inset(100% 0 0 0);
+        }
+
+        .transition-morph .page {
+            transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+            clip-path: circle(0% at 50% 50%);
+        }
+
+        .transition-morph .page.active {
+            clip-path: circle(150% at 50% 50%);
+        }
+
+        /* Transition Overlay */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transition-overlay.active {
+            pointer-events: all;
+        }
+
+        /* Curtain Effect */
+        .curtain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            transform: translateY(-100%);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #45a049;
+}
+
+        .curtain.active {
+            transform: translateY(0);
+        }
+
+        .curtain::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--primary-bg));
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particle-float 1s ease-out forwards;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Glitch Effect */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            animation: glitch-1 0.3s infinite linear alternate-reverse;
+            color: var(--accent-cyan);
+            z-index: -1;
+        }
+
+        .glitch-text::after {
+            animation: glitch-2 0.3s infinite linear alternate-reverse;
+            color: var(--accent-purple);
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 2px); }
+            40% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+            60% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 0); }
+            80% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 2px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(30% 0 40% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+            80% { clip-path: inset(40% 0 30% 0); transform: translate(-2px, -2px); }
+        }
+
+        /* Morphing Blob */
+        .morph-blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+            25% { border-radius: 50% 50% 20% 80% / 50% 50% 80% 20%; }
+            50% { border-radius: 20% 80% 50% 50% / 80% 20% 50% 50%; }
+            75% { border-radius: 80% 20% 80% 20% / 20% 80% 20% 80%; }
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 80%;
+        }
+
+        /* Transition Selector */
+        .transition-selector {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--secondary-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .transition-selector h4 {
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        .transition-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .transition-btn {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .transition-btn:hover,
+        .transition-btn.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== PAGE CONTENTS ==================== */
+
+        /* Home Page */
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+        }
+
+        /* Books Page */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px 0;
+        }
+
+        .book-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        .book-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .book-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Services Page */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .service-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-item:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-color: var(--accent-cyan);
+            transform: translateX(-10px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .service-content p {
+            color: var(--text-secondary);
+        }
+
+        /* About Page */
+        .about-content {
+            max-width: 900px;
+            margin: 50px auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Page */
+        .contact-form {
+            max-width: 600px;
+            margin: 50px auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .page {
+                padding: 80px 20px 20px;
+            }
+
+            .transition-selector {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+            }
+
+            .transition-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--glass-border);
+            border-top-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 10000;
+            display: none;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            z-index: 10001;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-bar.active {
+            width: 100%;
+            transition: width 0.6s ease-out;
+        }
+
+        /* ==================== AI PAGE ==================== */
+
+#page-ai .book-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 15px 35px rgba(0, 212, 255, 0.25);
+    transform: translateY(-12px) scale(1.03);
+}
+
+#page-ai .book-title {
+    color: var(--accent-purple);
+    font-weight: 800;
+}
+
+#page-ai h2 {
+    background: linear-gradient(to right, var(--accent-purple), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#page-ai .book-icon {
+    color: var(--accent-purple);
+}
+
+/* ==================== SOFTWARE ENGINEERING PAGE ==================== */
+
+#page-se .book-card:hover {
+    border-color: var(--accent-orange);
+    box-shadow: 0 15px 35px rgba(255, 159, 67, 0.25);
+    transform: translateY(-12px) scale(1.03);
+}
+
+#page-se .book-title {
+    color: var(--accent-orange);
+    font-weight: 800;
+}
+
+#page-se h2 {
+    background: linear-gradient(to right, var(--accent-orange), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#page-se .book-icon {
+    color: var(--accent-orange);
+}
+/* ==================== SECURITY PAGE ==================== */
+
+#page-security .book-card:hover {
+    border-color: #00ff88;
+    box-shadow: 0 15px 35px rgba(0, 255, 136, 0.25);
+    transform: translateY(-12px) scale(1.03);
+}
+
+#page-security .book-title {
+    color: #00ff88;
+    font-weight: 800;
+}
+
+#page-security h2 {
+    background: linear-gradient(to right, #00ff88, var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#page-security .book-icon {
+    color: #00ff88;
+}
+ 
+/* ==================== MARKETING PAGE ==================== */
+
+#page-marketing .book-card:hover {
+    border-color: #ff4d6d;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.25);
+    transform: translateY(-12px) scale(1.03);
+}
+
+#page-marketing .book-title {
+    color: #ff4d6d;
+    font-weight: 800;
+}
+
+#page-marketing h2 {
+    background: linear-gradient(to right, #ff4d6d, var(--accent-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#page-marketing .book-icon {
+    color: #ff4d6d;
+}
+
+/* ==================== APPLIED STATISTICS PAGE ==================== */
+
+#page-statistics .book-card:hover {
+    border-color: #28a745;
+    box-shadow: 0 15px 35px rgba(40, 167, 69, 0.25);
+    transform: translateY(-12px) scale(1.03);
+}
+
+#page-statistics .book-title {
+    color: #28a745;
+    font-weight: 800;
+}
+
+#page-statistics h2 {
+    background: linear-gradient(to right, #28a745, var(--accent-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#page-statistics .book-icon {
+    color: #28a745;
+}
+
+/* === عام === */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    padding: 20px;
+    direction: rtl;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: #1a202c;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* === جدول المكتبة === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #4CAF50;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+tbody tr:hover {
+    background-color: #e6f2ff;
+    transition: 0.3s;
+}
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+select:hover {
+    border-color: #4CAF50;
+}
+
+/* === Responsive للهواتف === */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    th {
+        display: none;
+    }
+    tr {
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        padding: 10px;
+        background-color: #fff;
+    }
+    td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        font-weight: bold;
+        color: #4CAF50;
+    }
+}
+
+.bottom-button{
+    display:flex;
+    justify-content:center;
+    margin-top:50px;
+    margin-bottom:30px;
+}
+.bottom-buttol{
+    display:flex;
+    justify-content:center;
+    margin-top:50px;
+    margin-bottom:30px;
+}
+.bottom-buttok{
+    display:flex;
+    justify-content:center;
+    margin-top:50px;
+    margin-bottom:30px;
+}
+
+.pro-btn{
+    padding:15px 40px;
+    background:linear-gradient(135deg,#00d4ff,#a855f7);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s ease;
+}
+
+.pro-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+    opacity:0.9;
+}
+/* الوضع الافتراضي (داكن) */
+body{
+    background:#0a0e27;
+    color:white;
+    transition:0.4s ease;
+}
+
+/* الوضع الفاتح */
+body.light-mode{
+    background:#f4f6f9;
+    color:#222;
+}
+
+/* زر التبديل */
+.theme-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    font-size:22px;
+    background:white;
+    color:black;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.nav-button {
+    padding:15px 40px;
+    background:linear-gradient(135deg,#00d4ff,#a855f7);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s ease;
+}
+.nav-button:hover {
+    padding:15px 40px;
+    background:linear-gradient(135deg,#00d4ff,#a855f7);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s ease;
+}
+
+.theme-btn:hover{
+    transform:scale(1.1);
+}
+
+/* عندما يكون الوضع فاتح يتغير لون الزر */
+body.light-mode .theme-btn{
+    background:#111;
+    color:#fff;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #eaeaea;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.book-icon {
+    font-size: 2.5em;
+    color: #4a6cf7;
+    margin-bottom: 15px;
+}
+
+.book-title {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 5px;
+}
+
+.book-author {
+    color: #718096;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.book-card p {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}
+
+.book-actions {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+}
+
+.btn-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-page:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+}
+
+.btn-download:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.db-badge {
+    display: inline-block;
+    background: #f7f9fc;
+    color: #4a5568;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    margin-top: 10px;
+}
+
+.database-divider {
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #4CAF50);
+    margin: 40px 0;
+    border-radius: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+    
+    .book-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Animation for download button */
+@keyframes downloadPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.btn-download:hover i {
+    animation: downloadPulse 1s infinite;
+}
+
+/* Tooltip for buttons */
+.btn {
+    position: relative;
+}
+
+.btn::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 10px);
+}
+    </style>
+</head>
+<body>
+    <button id="themeToggle" class="theme-btn">
+    🌙
+</button>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner"></div>
+
+    <!-- Transition Overlay -->
+    <div class="transition-overlay" id="transitionOverlay">
+        <div class="curtain" id="curtain"></div>
+        <div class="particles" id="particles"></div>
+        <div class="morph-blob" id="morphBlob"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="logo" onclick="navigateTo('home')">
+            <div class="logo-icon">
+                <i class="fas fa-cube"></i>
+            </div>
+            <div class="logo-text">
+                <h1>مكتبات أبو قير العليا</h1>
+                <p>نظم معلومات ابو قير للعلوم التجاريه </p>
+            </div>
+        </div>
+        <!-- Database Systems Page -->
+<div class="page" id="page-database" data-page="database">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-database" style="color: var(--accent-cyan);"></i>
+        نظم قواعد البيانات
+    </h2>
+
+    <div class="books-grid">
+<!-- Book 1 -->
+<div class="book-card">
+    <div class="book-icon"><i class="fas fa-book"></i></div>
+    <div class="book-title">Database System Concepts</div>
+    <div class="book-author">Abraham Silberschatz - Henry F. Korth - S. Sudarshan</div>
+
+    <p style="margin-top:15px; color: var(--text-secondary); font-size:0.9rem;">
+        📘 يُعرف باسم كتاب كورت، وهو من أشهر وأقوى المراجع الأكاديمية.
+        <br><br>
+        يغطي:
+        <br>• أساسيات قواعد البيانات  
+        <br>• SQL  
+        <br>• ER Model  
+        <br>• Normalization  
+        <br>• Transactions  
+        <br>• الفهرسة وإدارة التخزين  
+        <br><br>
+        ✅ مناسب للمستوى: متوسط إلى متقدم  
+        <br>🎓 يُستخدم كثيرًا في الجامعات.
+    </p>
+
+    <!-- Download Button -->
+     
+        <div class="book-actions">
+            <a href="https://example.com/epic-content-marketing" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/epic-content-marketing.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+
+        <span class="db-badge">استراتيجية المحتوى 👍</span>
+</div>
+
+<!-- Book 2 -->
+<div class="book-card">
+    <div class="book-icon"><i class="fas fa-book-open"></i></div>
+    <div class="book-title">Fundamentals of Database Systems</div>
+    <div class="book-author">Ramez Elmasri - Shamkant B. Navathe</div>
+
+    <p style="margin-top:15px; color: var(--text-secondary); font-size:0.9rem;">
+        📗 كتاب شامل وسهل نسبيًا في الشرح.
+        <br><br>
+        يغطي:
+        <br>• نموذج ER  
+        <br>• النموذج العلاقي  
+        <br>• SQL  
+        <br>• قواعد البيانات الموزعة  
+        <br>• أمن قواعد البيانات  
+        <br><br>
+        ✅ مناسب للمبتدئين والمتوسطين  
+        <br>📖 شرح منظم وأمثلة كثيرة.
+    </p>
+
+    <!-- Download Button -->
+     <div class="book-actions">
+            <a href="https://example.com/jab-jab-jab-right-hook" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/jab-jab-jab-right-hook.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+
+        <span class="db-badge">Social Media 🚀</span>
+    </div>
+
+</div>
+
+<!-- Book 3 -->
+<div class="book-card">
+    <div class="book-icon"><i class="fas fa-cogs"></i></div>
+    <div class="book-title">Database Management Systems</div>
+    <div class="book-author">Raghu Ramakrishnan - Johannes Gehrke</div>
+
+    <p style="margin-top:15px; color: var(--text-secondary); font-size:0.9rem;">
+        📙 يركز أكثر على الجانب العملي والتطبيقي.
+        <br><br>
+        يغطي:
+        <br>• تصميم وتنفيذ DBMS  
+        <br>• الاستعلامات المتقدمة  
+        <br>• Query Optimization  
+        <br>• الفهرسة المتقدمة  
+        <br><br>
+        ✅ مناسب لمن يريد فهم أعمق لكيف تعمل أنظمة قواعد البيانات داخليًا.
+    </p>
+
+    <!-- Download Button -->
+<div class="book-actions">
+            <a href="https://example.com/get-rich-click" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/get-rich-click.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+        
+        </div>
+
+    </div>
+</div>
+        
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active" onclick="navigateTo('home')">الرئيسية</a></li>
+            <li><a href="#books" class="nav-link" onclick="navigateTo('books')">المقتنيات</a></li>
+            <li><a href="#services" class="nav-link" onclick="navigateTo('services')">الخدمات</a></li>
+            <li><a href="#about" class="nav-link" onclick="navigateTo('about')">عن المكتبة</a></li>
+            <li><a href="#contact" class="nav-link" onclick="navigateTo('contact')">تواصل معنا</a></li>
+    </nav>
+
+    <!-- Transition Selector -->
+    <div class="transition-selector" >
+        <h4><i class="fas fa-magic"></i> نوع الانتقال</h4>
+        <div class="transition-options">
+            <button class="transition-btn active" onclick="setTransition('fade')">تلاشي</button>
+            <button class="transition-btn" onclick="setTransition('slide-up')">انزلاق للأعلى</button>
+            <button class="transition-btn" onclick="setTransition('slide-down')">انزلاق للأسفل</button>
+            <button class="transition-btn" onclick="setTransition('3d-flip')">3D Flip</button>
+            <button class="transition-btn" onclick="setTransition('zoom')">تكبير</button>
+            <button class="transition-btn" onclick="setTransition('curtain')">ستارة</button>
+            <button class="transition-btn" onclick="setTransition('morph')">تحول</button>
+            <button class="transition-btn" onclick="setTransition('glitch')">Glitch</button>
+        </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="page-container transition-fade" id="pageContainer">
+        
+        <!-- Home Page -->
+        <div class="page active" id="page-home" data-page="home">
+            <div class="hero-content">
+                <h2 class="glitch-text" data-text="مرحباً بك في عالم المعرفة">مرحباً بك في عالم المعرفة</h2>
+                <p>اكتشف مكتبة المستقبل حيث تلتقي التكنولوجيا بالتعليم. نظام ذكي لإدارة الموارد المعرفية</p>
+                <div class="cta-buttons">
+                    <button class="btn" onclick="navigateTo('books')">
+                        <i class="fas fa-book-open"></i>
+                        تصفح الكتب
+                    </button>
+                    <button class="btn btn-outline" onclick="navigateTo('services')">
+                        <i class="fas fa-star"></i>
+                        خدماتنا
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Page -->
+        <div class="page" id="page-books" data-page="books">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">
+                <i class="fas fa-book" style="color: var(--accent-cyan);"></i>
+                مقتنيات المكتبة
+            </h2>
+            <div class="books-grid">
+                <div class="book-card" onclick="showBookDetails('نظم قواعد البيانات', ' د. أروي بشر ')">
+                    <div class="book-icon"><i class="fas fa-database"></i></div>
+                    <div class="book-title">نظم قواعد البيانات</div>
+                    <div class="book-author">د. أروي بشر </div>
+                     <ul class="nav-links">
+                    <li><a href="#database" class="nav-link" onclick="navigateTo('database')">نظم قواعد البيانات</a></li>
+                    </ul>
+                </div>
+                <div class="book-card" onclick="showBookDetails('الذكاء الاصطناعي', 'د. أروي بشر ')">
+                    <div class="book-icon"><i class="fas fa-robot"></i></div>
+                    <div class="book-title">الذكاء الاصطناعي</div>
+                    <div class="book-author">د. أروي بشر </div>
+                     <ul class="nav-links">
+                         <li><a href="#ai" class="nav-link" onclick="navigateTo('ai')">الذكاء الاصطناعي</a></li>
+                        </ul>
+                    </div>
+                    <div class="book-card" onclick="showBookDetails('هندسة البرمجيات', 'د. أروي بشر ')">
+                        <div class="book-icon"><i class="fas fa-code"></i></div>
+                        <div class="book-title">هندسة البرمجيات</div>
+                        <div class="book-author">د. أروي بشر </div>
+                        <ul class="nav-links">
+                            <li><a href="#se" class="nav-link" onclick="navigateTo('se')">هندسة البرمجيات</a></li>
+                        </ul>
+                    </div>
+                    <div class="book-card" onclick="showBookDetails('أمن المعلومات', 'د. أروي بشر ')">
+                        <div class="book-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="book-title">أمن المعلومات</div>
+                        <div class="book-author">د. أروي بشر </div>
+                        <ul class="nav-links">
+                            <li><a href="#security" class="nav-link" onclick="navigateTo('security')">أمن المعلومات</a></li>
+                        </ul>
+                        
+                    </div>
+                    <div class="book-card" onclick="showBookDetails('التسويق الرقمي', 'د. أحمد الجنيدي')">
+                        <div class="book-icon"><i class="fas fa-bullhorn"></i></div>
+                        <div class="book-title">التسويق الرقمي</div>
+                        <div class="book-author">د. أحمد الجنيدي</div>
+                        <ul class="nav-links">
+                            <li><a href="#marketing" class="nav-link" onclick="navigateTo('marketing')">التسويق الرقمي</a></li>
+                        </ul>
+                        
+                    </div>
+                <div class="book-card" onclick="showBookDetails('الإحصاء التطبيقي', 'د. أحمد الجنيدي ')">
+                    <div class="book-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="book-title">الإحصاء التطبيقي</div>
+                    <div class="book-author">د. أحمد الجنيدي</div>
+                    <ul class="nav-links">
+                        <li><a href="#statistics" class="nav-link" onclick="navigateTo('statistics')">الإحصاء التطبيقي</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div class="page" id="page-services" data-page="services">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">
+                <i class="fas fa-concierge-bell" style="color: var(--accent-cyan);"></i>
+                خدمات المكتبة
+            </h2>
+            <div class="services-list">
+                <div class="service-item" onclick="showService('استعارة الكتب')">
+                    <div class="service-icon"><i class="fas fa-book-reader"></i></div>
+                    <div class="service-content">
+                        <h3>استعارة الكتب</h3>
+                        <p>استعارة الكتب الإلكترونية والمادية مع إمكانية التجديد التلقائي</p>
+                        <ul class="nav-links">
+                           <li><a href="library.html" class="nav-link">خدمات المكتبة - استعادة الكتب</a></li> 
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-item" onclick="showService('حجز القاعات')">
+                    <div class="service-icon"><i class="fas fa-users"></i></div>
+                    <div class="service-content">
+                        <h3>حجز القاعات</h3>
+                        <p>حجز قاعات الدراسة الفردية والجماعية مع التجهيزات التقنية</p>
+                        <ul class="nav-links">
+                            <li><a href="rooms.html" class="nav-link">حجز القاعات</a></li>  <ul class="nav-links">
+<li><a href="rooms.php">تم الحجز</a></li>
+                        </ul>
+                        </ul>
+                       
+                        
+                    </div>
+                </div>
+                <div class="service-item" onclick="showService('المساعد الذكي')">
+                    <div class="service-icon"><i class="fas fa-robot"></i></div>
+                    <div class="service-content">
+                        <h3>المساعد الذكي</h3>
+                        <p>مساعدة AI للبحث عن المراجع والتوصيات المخصصة</p>
+                        <ul class="nav-links">
+                            <li><a href="ai-assistant.html" class="nav-link">المساعد الذكي AI</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-item" onclick="showService('البحث العلمي')">
+                    <div class="service-icon"><i class="fas fa-search"></i></div>
+                    <div class="service-content">
+                        <h3>البحث العلمي</h3>
+                        <p>دعم كامل للباحثين مع قواعد بيانات عالمية</p>
+                        <ul class="nav-links">
+                            <li><a href="research.html" class="nav-link">البحث العلمي</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div class="page" id="page-about" data-page="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>عن مكتبة أبوقير</h2>
+                    <p>تأسست مكتبة أبوقير للمكتبات ونظم المعلومات لتكون منارة علمية متكاملة تجمع بين الأصالة والمعاصرة. نقدم خدماتنا للطلاب والباحثين بأحدث التقنيات.</p>
+                    <p>نؤمن بأن المعرفة حق للجميع، لذا نسعى لتوفير بيئة تعليمية محفزة وموارد معرفية متنوعة تلبي احتياجات المجتمع الأكاديمي.</p>
+                    
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-number">15K+</span>
+                            <span class="stat-label">كتاب ومخطوط</span>
+                            <div class="bottom-buttol"></div>
+                            <button onclick="location.href='widgets.html'" class="nav-button">
+    الوقت و التاريخ
+</button>
+
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">قاعة دراسة</span>
+                            <div class="bottom-buttok"></div>
+                           <a href="Animations.html" class="nav-button">المؤقت</a>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">دعم فني</span>
+                            <div class="bottom-button">
+    <a href="about.html" class="pro-btn">عن المكتبة</a>
+
+</div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div class="page" id="page-contact" data-page="contact">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">
+                <i class="fas fa-envelope" style="color: var(--accent-cyan);"></i>
+                تواصل معنا
+            </h2>
+          <form class="contact-form" onsubmit="handleContact(event)"></form>
+        
+        </form>
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>الموضوع</label>
+                    <input type="text" placeholder="موضوع الرسالة" required>
+                </div>
+                <div class="form-group">
+                    <label>الرسالة</label>
+                    <textarea placeholder="اكتب رسالتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الرسالة
+                </button>
+            </form>
+        </div>
+
+    </div>
+    <!-- AI Page -->
+<div class="page" id="page-ai" data-page="ai">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-brain" style="color: var(--accent-cyan);"></i>
+        الذكاء الاصطناعي
+    </h2>
+
+    <div class="database-divider"></div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-robot"></i></div>
+            <div class="book-title">Artificial Intelligence: A Modern Approach</div>
+            <div class="book-author">Stuart Russell - Peter Norvig</div>
+
+            <p>
+                📘 المرجع الأكاديمي الأشهر في الذكاء الاصطناعي.
+                <br><br>
+                يغطي:
+                <br>• Search Algorithms  
+                <br>• المنطق والاستدلال  
+                <br>• Machine Learning  
+                <br>• Neural Networks  
+                <br>• معالجة اللغة الطبيعية  
+                <br>• الروبوتات  
+            </p>
+                     <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://aima.cs.berkeley.edu/aima4e.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://aima.cs.berkeley.edu/aima4e.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+
+            <span class="db-badge">متوسط – متقدم</span>
+        </div>
+
+       
+                    <!-- Book 2 -->
+<div class="book-card">
+    <div class="book-icon"><i class="fas fa-chart-line"></i></div>
+    <div class="book-title">Machine Learning</div>
+    <div class="book-author">Tom M. Mitchell</div>
+
+    <p>
+        📗 كتاب كلاسيكي يركز على التعلم الآلي كأساس للذكاء الاصطناعي.
+        <br><br>
+        يغطي:
+        <br>• المفاهيم الأساسية للتعلم  
+        <br>• خوارزميات التصنيف  
+        <br>• أشجار القرار  
+        <br>• الشبكات العصبية  
+        <br>• التعلم الإحصائي  
+    </p>
+
+    <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://www.cs.cmu.edu/~tom/mlbook.html">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+
+    <span class="db-badge">أساس نظري قوي</span>
+</div>
+           
+                    <!-- Book 3 -->
+<div class="book-card">
+    <div class="book-icon"><i class="fas fa-network-wired"></i></div>
+    <div class="book-title">Deep Learning</div>
+    <div class="book-author">Ian Goodfellow - Yoshua Bengio - Aaron Courville</div>
+
+    <p>
+        📙 أفضل كتاب للتعمق في Deep Learning.
+        <br><br>
+        يغطي:
+        <br>• Neural Networks  
+        <br>• CNN  
+        <br>• RNN  
+        <br>• تحسين النماذج  
+        <br>• الخوارزميات المتقدمة  
+    </p>
+
+    <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://www.deeplearningbook.org/">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://www.deeplearningbook.org/DeepLearningBook.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+
+    <span class="db-badge">متقدم 👨‍💻</span>
+</div>
+            
+        </div>
+
+    </div>
+</div>
+
+
+
+                                <!-- Software Engineering Page -->
+<div class="page" id="page-se" data-page="se">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-code-branch" style="color: var(--accent-cyan);"></i>
+        هندسة البرمجيات
+    </h2>
+
+    <div class="database-divider"></div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+       <div class="book-card">
+    <div class="book-icon"><i class="fas fa-laptop-code"></i></div>
+    <div class="book-title">Software Engineering</div>
+    <div class="book-author">Ian Sommerville</div>
+
+    <p>
+        📘 من أشهر الكتب الأكاديمية في المجال.
+        <br><br>
+        يغطي:
+        <br>• دورة حياة تطوير البرمجيات (SDLC)  
+        <br>• تحليل المتطلبات  
+        <br>• التصميم المعماري  
+        <br>• الاختبار وضمان الجودة  
+        <br>• إدارة المشاريع  
+    </p>
+
+    <div class="book-actions">
+        <a href="#" class="btn preview-btn" data-file="books/software-engineering.pdf">
+            <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" class="btn download-btn" data-file="books/software-engineering.pdf">
+            <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+
+    <span class="db-badge">مبتدئ – متوسط 🎓</span>
+</div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="book-title">Software Engineering: A Practitioner's Approach</div>
+            <div class="book-author">Roger S. Pressman - Bruce R. Maxim</div>
+
+            <p>
+                📗 يركز على الجانب العملي والتطبيقي.
+                <br><br>
+                يغطي:
+                <br>• نماذج التطوير (Waterfall, Agile)  
+                <br>• إدارة المخاطر  
+                <br>• هندسة المتطلبات  
+                <br>• القياسات البرمجية  
+            </p>
+            <div class="book-actions">
+            <a href="https://drive.google.com/viewerng/viewer?url=book1.pdf" 
+   class="btn preview-btn" 
+   target="_blank">
+   <i class="fas fa-eye"></i> عرض
+</a>
+
+<a href="book1.pdf" class="btn download-btn" download>
+   <i class="fas fa-download"></i> تحميل
+</a>
+            </div>
+
+            <span class="db-badge">تطبيقي متقدم</span>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-broom"></i></div>
+            <div class="book-title">Clean Code</div>
+            <div class="book-author">Robert C. Martin</div>
+
+            <p>
+                📙 يركز على كتابة كود نظيف وقابل للصيانة.
+                <br><br>
+                يغطي:
+                <br>• مبادئ كتابة الكود الجيد  
+                <br>• تحسين جودة البرمجيات  
+                <br>• تقليل التعقيد  
+                <br>• أفضل الممارسات  
+            </p>
+            
+    <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://www.cs.utep.edu/cheon/cs4381/clean-code.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://www.cs.utep.edu/cheon/cs4381/clean-code.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">تطوير مهارات عملية 👨‍💻</span>
+        </div>
+
+    </div>
+</div>
+<!-- Cyber Security Page -->
+<div class="page" id="page-security" data-page="security">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-shield-alt" style="color: var(--accent-cyan);"></i>
+        أمن المعلومات
+    </h2>
+
+    <div class="database-divider"></div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-lock"></i></div>
+            <div class="book-title">Cryptography and Network Security</div>
+            <div class="book-author">William Stallings</div>
+
+            <p>
+                📘 كتاب أكاديمي قوي يركز على أساسيات التشفير وأمن الشبكات.
+                <br><br>
+                يغطي:
+                <br>• مبادئ التشفير  
+                <br>• التشفير المتماثل وغير المتماثل  
+                <br>• التوقيع الرقمي  
+                <br>• بروتوكولات SSL/TLS  
+                <br>• أمن الشبكات  
+            </p>
+                        <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://faculty.ksu.edu.sa/sites/default/files/crypto_book.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://faculty.ksu.edu.sa/sites/default/files/crypto_book.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">متوسط – متقدم 🎓</span>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-user-shield"></i></div>
+            <div class="book-title">Computer Security: Principles and Practice</div>
+            <div class="book-author">William Stallings - Lawrie Brown</div>
+
+            <p>
+                📗 كتاب شامل في أمن الحاسوب.
+                <br><br>
+                يغطي:
+                <br>• الهجمات السيبرانية  
+                <br>• إدارة المخاطر  
+                <br>• أنظمة كشف التسلل  
+                <br>• أمن أنظمة التشغيل  
+                <br>• أمن التطبيقات  
+            </p>
+                                 <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://www.cs.vu.nl/~ast/security/CompSec.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://www.cs.vu.nl/~ast/security/CompSec.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">رؤية شاملة للأمن</span>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-bug"></i></div>
+            <div class="book-title">The Web Application Hacker's Handbook</div>
+            <div class="book-author">Dafydd Stuttard - Marcus Pinto</div>
+
+            <p>
+                📙 يركز على اختبار اختراق تطبيقات الويب.
+                <br><br>
+                يغطي:
+                <br>• SQL Injection  
+                <br>• XSS  
+                <br>• تجاوز المصادقة  
+                <br>• تحليل الثغرات  
+            </p>
+                                     <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://www.owasp.org/images/6/6b/OWASP_Testing_Guide_v4.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://www.owasp.org/images/6/6b/OWASP_Testing_Guide_v4.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+
+            <span class="db-badge">Ethical Hacking 🔥</span>
+        </div>
+
+    </div>
+</div>
+<!-- Digital Marketing Page -->
+<div class="page" id="page-marketing" data-page="marketing">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-bullhorn" style="color: var(--accent-cyan);"></i>
+        التسويق الرقمي
+    </h2>
+
+    <div class="database-divider"></div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-pen-nib"></i></div>
+            <div class="book-title">Epic Content Marketing</div>
+            <div class="book-author">Joe Pulizzi</div>
+
+            <p>
+                📘 يركز على تسويق المحتوى كأحد أهم أساليب التسويق الرقمي.
+                <br><br>
+                يشرح:
+                <br>• إنشاء محتوى جذاب  
+                <br>• بناء علاقة طويلة الأمد مع العملاء  
+                <br>• جذب العملاء دون بيع مباشر  
+                <br>• رفع التفاعل الرقمي  
+            </p>
+                        <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia802506.us.archive.org/19/items/epic-content-marketing/epic-content-marketing.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia802506.us.archive.org/19/items/epic-content-marketing/epic-content-marketing.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">استراتيجية المحتوى 👍</span>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-hashtag"></i></div>
+            <div class="book-title">Jab, Jab, Jab, Right Hook</div>
+            <div class="book-author">Gary Vaynerchuk</div>
+
+            <p>
+                📘 استراتيجيات التسويق عبر وسائل التواصل الاجتماعي.
+                <br><br>
+                يغطي:
+                <br>• بناء محتوى مناسب لكل منصة  
+                <br>• استراتيجيات Facebook  
+                <br>• Instagram  
+                <br>• Twitter  
+                <br>• تحقيق أقصى تأثير للحملات  
+            </p>
+                      <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia802905.us.archive.org/6/items/jab-jab-jab-right-hook/jab-jab-jab-right-hook.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia802905.us.archive.org/6/items/jab-jab-jab-right-hook/jab-jab-jab-right-hook.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">Social Media 🚀</span>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-coins"></i></div>
+            <div class="book-title">Get Rich Click!</div>
+            <div class="book-author">Marc Ostrofsky</div>
+
+            <p>
+                📘 كتاب شامل للنماذج التجارية عبر الإنترنت.
+                <br><br>
+                يشرح:
+                <br>• الإعلانات الرقمية  
+                <br>• التجارة الإلكترونية  
+                <br>• التسويق بالعمولة  
+                <br>• استراتيجيات تحقيق الأرباح  
+            </p>
+                     <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia803107.us.archive.org/31/items/get-rich-click/get-rich-click.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia803107.us.archive.org/31/items/get-rich-click/get-rich-click.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">نماذج عمل رقمية 💰</span>
+        </div>
+
+    </div>
+</div>
+<!-- Applied Statistics Page -->
+<div class="page" id="page-statistics" data-page="statistics">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">
+        <i class="fas fa-chart-bar" style="color: var(--accent-green);"></i>
+        الإحصاء التطبيقي
+    </h2>
+
+    <div class="database-divider"></div>
+
+    <div class="books-grid">
+
+        <!-- Book 1 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-square-root-alt"></i></div>
+            <div class="book-title">Applied Statistics and Probability for Engineers</div>
+            <div class="book-author">Douglas C. Montgomery</div>
+
+            <p>
+                📘 من أفضل المراجع التطبيقية للإحصاء مع تركيز على المهارات العملية، خاصة في الهندسة والعلوم.
+                <br><br>
+                يغطي:
+                <br>• الاحتمالات الأساسية  
+                <br>• توزيع العينات  
+                <br>• اختبار الفرضيات  
+                <br>• تحليل التباين (ANOVA)  
+                <br>• الانحدار  
+            </p>
+                         <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia802905.us.archive.org/18/items/applied-statistics-and-probability-for-engineers/applied-statistics-and-probability-for-engineers.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia802905.us.archive.org/18/items/applied-statistics-and-probability-for-engineers/applied-statistics-and-probability-for-engineers.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">هندسة وعلوم 📊</span>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="book-title">Applied Linear Statistical Models</div>
+            <div class="book-author">John Neter, Michael H. Kutner, Christopher J. Nachtsheim, William Li</div>
+
+            <p>
+                📗 كتاب شامل يركّز على النماذج الإحصائية الخطية والتطبيقات العملية.
+                <br><br>
+                يغطي:
+                <br>• تحليل الانحدار المتعدد  
+                <br>• تصميم التجارب  
+                <br>• تحليل التباين المتقدم  
+                <br>• نماذج خطية عامة  
+            </p>
+                    
+    <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia802905.us.archive.org/24/items/applied-linear-statistical-models/applied-linear-statistical-models.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia802905.us.archive.org/24/items/applied-linear-statistical-models/applied-linear-statistical-models.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">نماذج إحصائية 🔍</span>
+        </div>
+
+        <!-- Book 3 -->
+        <div class="book-card">
+            <div class="book-icon"><i class="fas fa-calculator"></i></div>
+            <div class="book-title">Practical Statistics for Data Scientists</div>
+            <div class="book-author">Peter Bruce & Andrew Bruce</div>
+
+            <p>
+                📙 موجه لعلماء البيانات والمحللين — يربط الإحصاء بالتطبيقات الواقعية في تحليل البيانات.
+                <br><br>
+                يغطي:
+                <br>• اختبارات الفرضيات  
+                <br>• الانحدار  
+                <br>• التمهيد للبيانات  
+                <br>• تقييم النماذج  
+            </p>
+                    <!-- الأزرار -->
+    <div class="book-actions">
+        <a href="#" 
+           class="btn preview-btn" 
+           data-file="https://ia802905.us.archive.org/22/items/practical-statistics-for-data-scientists/practical-statistics-for-data-scientists.pdf">
+           <i class="fas fa-eye"></i> عرض
+        </a>
+
+        <a href="#" 
+           class="btn download-btn" 
+           data-file="https://ia802905.us.archive.org/22/items/practical-statistics-for-data-scientists/practical-statistics-for-data-scientists.pdf">
+           <i class="fas fa-download"></i> تحميل
+        </a>
+    </div>
+            <span class="db-badge">علوم البيانات 💡</span>
+        </div>
+
+    </div>
+</div>
+
+    <div class="page" id="page-statistics" data-page="statistics">
+
+<h1>خدمات المكتبة - استعادة الكتب</h1>
+
+<table id="libraryTable">
+    <thead>
+        <tr>
+            <th>رقم الكتاب</th>
+            <th>عنوان الكتاب</th>
+            <th>المؤلف/المؤلفون</th>
+            <th>القسم / التخصص</th>
+            <th>المستوى</th>
+            <th>حالة الكتاب</th>
+            <th>تاريخ الاستعارة</th>
+            <th>تاريخ الإرجاع المتوقع</th>
+            <th>المستعير</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Artificial Intelligence: A Modern Approach</td>
+            <td>Stuart Russell, Peter Norvig</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>متوسط – متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected>متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Machine Learning</td>
+            <td>Tom M. Mitchell</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>متوسط</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح">متاح</option>
+                    <option value="مستعير" selected>مستعير</option>
+                </select>
+            </td>
+            <td>25-02-2026</td>
+            <td>10-03-2026</td>
+            <td>أحمد علي</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Deep Learning</td>
+            <td>Ian Goodfellow, Yoshua Bengio, Aaron Courville</td>
+            <td>الذكاء الاصطناعي</td>
+            <td>متقدم</td>
+            <td>
+                <select onchange="updateStatus(this)">
+                    <option value="متاح" selected>متاح</option>
+                    <option value="مستعير">مستعير</option>
+                </select>
+            </td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+        </tr>
+        <!-- أضف باقي الكتب بنفس الشكل -->
+    </tbody>
+</table>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
+    <script>
+        // ==================== PAGE TRANSITION SYSTEM ====================
+        
+        let currentTransition = 'fade';
+        let isTransitioning = false;
+
+        // Transition Types
+        const transitions = {
+            'fade': 'transition-fade',
+            'slide-up': 'transition-slide-up',
+            'slide-down': 'transition-slide-down',
+            'slide-left': 'transition-slide-left',
+            '3d-flip': 'transition-3d-flip',
+            'zoom': 'transition-zoom',
+            'curtain': 'transition-curtain',
+            'morph': 'transition-morph',
+            'glitch': 'transition-glitch'
+        };
+
+        function setTransition(type) {
+            currentTransition = type;
+            
+            // Update UI
+            document.querySelectorAll('.transition-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update container class
+            const container = document.getElementById('pageContainer');
+            container.className = 'page-container ' + transitions[type];
+            
+            // Special effects for certain transitions
+            if (type === 'glitch') {
+                document.body.style.animation = 'glitch-bg 0.3s';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 300);
+            }
+        }
+
+        function navigateTo(pageName) {
+            if (isTransitioning) return;
+            if (pageName === getCurrentPage()) return;
+            
+            isTransitioning = true;
+            
+            // Show progress bar
+            const progressBar = document.getElementById('progressBar');
+            progressBar.classList.add('active');
+            
+            // Show loading spinner for certain transitions
+            if (['3d-flip', 'morph'].includes(currentTransition)) {
+                document.getElementById('loadingSpinner').classList.add('active');
+            }
+            
+            // Execute transition
+            setTimeout(() => {
+                performTransition(pageName);
+                
+                // Hide progress bar
+                setTimeout(() => {
+                    progressBar.classList.remove('active');
+                    document.getElementById('loadingSpinner').classList.remove('active');
+                    isTransitioning = false;
+                }, 600);
+            }, 300);
+        }
+
+        function performTransition(pageName) {
+            const currentPage = getCurrentPage();
+            const currentEl = document.getElementById('page-' + currentPage);
+            const nextEl = document.getElementById('page-' + pageName);
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + pageName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Execute specific transition effects
+            switch(currentTransition) {
+                case 'curtain':
+                    executeCurtainTransition(currentEl, nextEl);
+                    break;
+                case 'morph':
+                    executeMorphTransition(currentEl, nextEl);
+                    break;
+                case 'glitch':
+                    executeGlitchTransition(currentEl, nextEl);
+                    break;
+                default:
+                    executeStandardTransition(currentEl, nextEl);
+            }
+            
+            // Update URL hash
+            history.pushState(null, null, '#' + pageName);
+        }
+
+        function executeStandardTransition(currentEl, nextEl) {
+            currentEl.classList.remove('active');
+            setTimeout(() => {
+                nextEl.classList.add('active');
+                window.scrollTo(0, 0);
+            }, 500);
+        }
+
+        function executeCurtainTransition(currentEl, nextEl) {
+            const curtain = document.getElementById('curtain');
+            curtain.classList.add('active');
+            
+            setTimeout(() => {
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                window.scrollTo(0, 0);
+                
+                setTimeout(() => {
+                    curtain.classList.remove('active');
+                }, 400);
+            }, 800);
+        }
+
+        function executeMorphTransition(currentEl, nextEl) {
+            const blob = document.getElementById('morphBlob');
+            blob.style.opacity = '1';
+            blob.style.transform = 'scale(0)';
+            
+            setTimeout(() => {
+                blob.style.transform = 'scale(3)';
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                window.scrollTo(0, 0);
+                
+                setTimeout(() => {
+                    blob.style.opacity = '0';
+                    blob.style.transform = 'scale(0)';
+                }, 400);
+            }, 400);
+        }
+
+        function executeGlitchTransition(currentEl, nextEl) {
+            // Create glitch effect
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    currentEl.style.transform = `translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px)`;
+                    currentEl.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+                }, i * 50);
+            }
+            
+            setTimeout(() => {
+                currentEl.style.transform = '';
+                currentEl.style.filter = '';
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                window.scrollTo(0, 0);
+            }, 1000);
+        }
+
+        function getCurrentPage() {
+            const hash = window.location.hash.slice(1) || 'home';
+            return hash;
+        }
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', () => {
+            const page = getCurrentPage();
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + page) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ==================== PARTICLE EFFECT ====================
+        
+        function createParticles(x, y) {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                particle.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+                particle.style.background = `hsl(${Math.random() * 60 + 180}, 100%, 50%)`;
+                container.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Create particles on click
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+                createParticles(e.clientX, e.clientY);
+            }
+        });
+
+        // ==================== PAGE FUNCTIONS ====================
+        
+        function showBookDetails(title, author) {
+            const message = `📚 ${title}\n✍️ ${author}\n\n📖 متوفر للاستعارة\n⭐ التقييم: 4.8/5`;
+            alert(message);
+        }
+
+        function showService(serviceName) {
+            const messages = {
+                'استعارة الكتب': '📚 يمكنك استعارة حتى 5 كتب لمدة 14 يوم',
+                'حجز القاعات': '🏢 احجز قاعتك المفضلة عبر النظام',
+                'المساعد الذكي': '🤖 اسألني عن أي كتاب أو مرجع',
+                'البحث العلمي': '🔬 قواعد بيانات عالمية متاحة 24/7'
+            };
+            alert(messages[serviceName] || 'خدمة ممتازة!');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> تم الإرسال بنجاح!';
+                btn.style.background = 'var(--success)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                    e.target.reset();
+                }, 2000);
+            }, 1500);
+        }
+
+        // ==================== INITIALIZATION ====================
+        
+        // Handle initial page load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.slice(1) || 'home';
+            if (hash !== 'home') {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById('page-' + hash).classList.add('active');
+                
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + hash) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+           const pages = ['home', 'books', 'database', 'services', 'about',];
+            const currentIndex = pages.indexOf(getCurrentPage());
+            
+            if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                navigateTo(pages[currentIndex - 1]);
+            } else if (e.key === 'ArrowRight' && currentIndex < pages.length - 1) {
+                navigateTo(pages[currentIndex + 1]);
+            }
+        });
+
+        // Add glitch effect to title on hover
+        const glitchText = document.querySelector('.glitch-text');
+        if (glitchText) {
+            glitchText.addEventListener('mouseenter', () => {
+                glitchText.style.animation = 'glitch-1 0.3s infinite';
+            });
+            glitchText.addEventListener('mouseleave', () => {
+                glitchText.style.animation = '';
+            });
+        }
+
+        function updateStatus(selectElement) {
+    const row = selectElement.parentElement.parentElement;
+    const status = selectElement.value;
+
+    if (status === "مستعير") {
+        const today = new Date();
+        const returnDate = new Date();
+        returnDate.setDate(today.getDate() + 14); // فترة استعارة افتراضية 14 يوم
+        row.cells[6].innerText = today.toLocaleDateString('ar-EG');
+        row.cells[7].innerText = returnDate.toLocaleDateString('ar-EG');
+        row.cells[8].innerText = prompt("أدخل اسم المستعير:");
+    } else {
+        row.cells[6].innerText = "-";
+        row.cells[7].innerText = "-";
+        row.cells[8].innerText = "-";
+    }
+}
+function handleContact(event) { 
+    event.preventDefault();
+
+    const form = event.target;
+
+    const data = {
+        full_name: form.querySelector('input[type="text"]').value,
+        email: form.querySelector('input[type="email"]').value,
+        subject: form.querySelectorAll('input[type="text"]')[1].value,
+        message: form.querySelector('textarea').value
+    };
+
+    fetch("save_contact.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(response => {
+        if(response.status === "success"){
+            alert("✅ تم إرسال الرسالة بنجاح!");
+            form.reset();
+        } else {
+            alert("❌ حدث خطأ أثناء الإرسال");
+        }
+    });
+}
+const toggleBtn = document.getElementById("themeToggle");
+
+// تحميل الوضع المحفوظ
+if(localStorage.getItem("theme") === "light"){
+    document.body.classList.add("light-mode");
+    toggleBtn.innerHTML = "☀️";
+}
+
+toggleBtn.addEventListener("click", ()=>{
+    document.body.classList.toggle("light-mode");
+
+    if(document.body.classList.contains("light-mode")){
+        toggleBtn.innerHTML = "☀️";
+        localStorage.setItem("theme","light");
+    } else {
+        toggleBtn.innerHTML = "🌙";
+        localStorage.setItem("theme","dark");
+    }
+});
+
+function showPage(pageName) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.style.display = 'none';
+    });
+
+    document.querySelector(`[data-page="${pageName}"]`).style.display = 'block';
+}
+function openBook(e, pdfUrl) {
+    e.preventDefault();
+
+    document.getElementById("bookModal").style.display = "block";
+
+    const flipbook = $("#flipbook");
+    flipbook.html(""); // تنظيف
+
+    // نحول PDF إلى صفحات (عن طريق iframe لكل صفحة)
+    for (let i = 1; i <= 10; i++) { // عدد الصفحات (تعدله)
+        flipbook.append(`
+            <div class="page">
+                <iframe src="${pdfUrl}#page=${i}"></iframe>
+            </div>
+        `);
+    }
+
+    flipbook.turn({
+        width: "100%",
+        height: "100%",
+        autoCenter: true
+    });
+}
+
+function closeBook() {
+    $("#flipbook").turn("destroy");
+    document.getElementById("bookModal").style.display = "none";
+}
+    </script>
+    <script>
+// زر العرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        // فتح في تاب جديد (زي Google Drive)
+        window.open(file, "_blank");
+    });
+});
+
+// زر التحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = file.split("/").pop(); // اسم الملف
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض الكتاب
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        // يفتح في تاب جديد
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل الكتاب
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Clean-Code.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// زر العرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        // فتح في تاب جديد
+        window.open(file, "_blank");
+    });
+});
+
+// زر التحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "AI-Modern-Approach.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+
+// عرض الكتاب
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل الكتاب
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Machine-Learning-Mitchell.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Deep-Learning.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض الكتاب
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل الكتاب
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Cryptography-Stallings.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض الكتاب
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل الكتاب
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Computer-Security.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+        window.open(file, "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const file = this.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Epic-Content-Marketing.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.open(this.getAttribute("data-file"), "_blank");
+    });
+});
+
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Social-Media-Marketing.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.open(this.getAttribute("data-file"), "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Get-Rich-Click.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.open(this.getAttribute("data-file"), "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Applied-Statistics.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.open(this.getAttribute("data-file"), "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Linear-Statistical-Models.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+<script>
+// عرض
+document.querySelectorAll(".preview-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.open(this.getAttribute("data-file"), "_blank");
+    });
+});
+
+// تحميل
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const file = this.getAttribute("data-file");
+        const link = document.createElement("a");
+        link.href = file;
+        link.download = "Practical-Statistics-DS.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+</body>
+</html>

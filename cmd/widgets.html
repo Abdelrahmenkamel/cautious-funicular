@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أدوات النظام - أبو قير ERP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #0a0e27;
+            --secondary-bg: #151b3d;
+            --card-bg: #1e2547;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #a855f7;
+            --accent-orange: #ff9f43;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4d 50%, #0f172a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation .cube {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0.1;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Widgets Container */
+        .widgets-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Common Card Styles */
+        .widget-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .widget-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+        }
+
+        .widget-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .widget-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .widget-title i {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+        }
+
+        /* ==================== CALCULATOR STYLES ==================== */
+        .calculator {
+            width: 100%;
+        }
+
+        .calc-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-history {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            min-height: 20px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .calc-current {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            direction: ltr;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Tajawal', sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .calc-btn:active {
+            transform: scale(0.95);
+        }
+
+        .calc-btn.operator {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .calc-btn.operator:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        .calc-btn.equals {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            grid-column: span 2;
+        }
+
+        .calc-btn.equals:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .calc-btn.clear {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .calc-btn.clear:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .calc-btn.zero {
+            grid-column: span 2;
+        }
+
+        /* ==================== CALENDAR STYLES ==================== */
+        .calendar {
+            width: 100%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .calendar-nav:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+            transform: scale(1.1);
+        }
+
+        .calendar-month-year {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .calendar-day-header {
+            padding: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+        }
+
+        .calendar-day:hover:not(.empty) {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent-cyan);
+            transform: scale(1.1);
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .calendar-day.selected {
+            background: rgba(168, 85, 247, 0.3);
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+            font-weight: 700;
+        }
+
+        .calendar-day.other-month {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .calendar-day.empty {
+            cursor: default;
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+        }
+
+        .calendar-events {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .event-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-right: 3px solid var(--accent-cyan);
+        }
+
+        .event-item i {
+            color: var(--accent-cyan);
+        }
+
+        /* ==================== CLOCK STYLES ==================== */
+        .clock {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .clock-time {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            direction: ltr;
+        }
+
+        .clock-date {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .clock-seconds {
+            font-size: 1.5rem;
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .clock-timezones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timezone-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .timezone-card:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .timezone-name {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .timezone-time {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            direction: ltr;
+        }
+
+        .clock-controls {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .clock-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clock-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+            border-color: var(--accent-cyan);
+        }
+
+        .clock-btn.active {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .widgets-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .clock-time {
+                font-size: 3rem;
+            }
+            
+            .calc-current {
+                font-size: 1.5rem;
+            }
+            
+            .calc-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--success);
+            margin-top: 10px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* ==================== UTILITIES ==================== */
+        .text-gradient {
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🧮 أدوات النظام الذكية</h1>
+        <p>آلة حاسبة • تقويم • ساعة رقمية متكاملة</p>
+        <span class="badge">نظام أبو قير ERP v1.0</span>
+    </header>
+
+    <!-- Widgets Container -->
+    <div class="widgets-container">
+        
+        <!-- Calculator Widget -->
+        <div class="widget-card">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-calculator"></i>
+                    <span>الآلة الحاسبة</span>
+                </div>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>نشط</span>
+                </div>
+            </div>
+            
+            <div class="calculator">
+                <div class="calc-display">
+                    <div class="calc-history" id="calcHistory"></div>
+                    <div class="calc-current" id="calcDisplay">0</div>
+                </div>
+                
+                <div class="calc-buttons">
+                    <button class="calc-btn clear" onclick="clearCalc()">C</button>
+                    <button class="calc-btn" onclick="appendCalc('(')">(</button>
+                    <button class="calc-btn" onclick="appendCalc(')')">)</button>
+                    <button class="calc-btn operator" onclick="appendCalc('/')">÷</button>
+                    
+                    <button class="calc-btn" onclick="appendCalc('7')">7</button>
+                    <button class="calc-btn" onclick="appendCalc('8')">8</button>
+                    <button class="calc-btn" onclick="appendCalc('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+                    
+                    <button class="calc-btn" onclick="appendCalc('4')">4</button>
+                    <button class="calc-btn" onclick="appendCalc('5')">5</button>
+                    <button class="calc-btn" onclick="appendCalc('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendCalc('-')">−</button>
+                    
+                    <button class="calc-btn" onclick="appendCalc('1')">1</button>
+                    <button class="calc-btn" onclick="appendCalc('2')">2</button>
+                    <button class="calc-btn" onclick="appendCalc('3')">3</button>
+                    <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+                    
+                    <button class="calc-btn zero" onclick="appendCalc('0')">0</button>
+                    <button class="calc-btn" onclick="appendCalc('.')">.</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Widget -->
+        <div class="widget-card">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>التقويم الهجري والميلادي</span>
+                </div>
+                <button class="calendar-nav" onclick="changeMonth(-1)" style="margin-left: 10px;">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="calendar-nav" onclick="changeMonth(1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <div class="calendar">
+                <div class="calendar-header">
+                    <div class="calendar-month-year" id="calendarMonthYear"></div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Days will be generated by JavaScript -->
+                </div>
+                
+                <div class="calendar-events" id="calendarEvents">
+                    <div style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        <i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        اختر تاريخاً لعرض الفعاليات
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clock Widget -->
+        <div class="widget-card">
+            <div class="widget-header">
+                <div class="widget-title">
+                    <i class="fas fa-clock"></i>
+                    <span>الساعة الرقمية</span>
+                </div>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>مباشر</span>
+                </div>
+            </div>
+            
+            <div class="clock">
+                <div class="clock-time" id="clockTime">00:00:00</div>
+                <div class="clock-date" id="clockDate">جاري التحميل...</div>
+                <div class="clock-seconds" id="clockSeconds">00</div>
+                
+                <div class="clock-timezones">
+                    <div class="timezone-card">
+                        <div class="timezone-name">
+                            <i class="fas fa-globe"></i>
+                            القاهرة (EGY)
+                        </div>
+                        <div class="timezone-time" id="tzCairo">--:--</div>
+                    </div>
+                    <div class="timezone-card">
+                        <div class="timezone-name">
+                            <i class="fas fa-globe"></i>
+                            مكة (KSA)
+                        </div>
+                        <div class="timezone-time" id="tzMecca">--:--</div>
+                    </div>
+                    <div class="timezone-card">
+                        <div class="timezone-name">
+                            <i class="fas fa-globe"></i>
+                            لندن (GMT)
+                        </div>
+                        <div class="timezone-time" id="tzLondon">--:--</div>
+                    </div>
+                    <div class="timezone-card">
+                        <div class="timezone-name">
+                            <i class="fas fa-globe"></i>
+                            نيويورك (EST)
+                        </div>
+                        <div class="timezone-time" id="tzNewYork">--:--</div>
+                    </div>
+                </div>
+                
+                <div class="clock-controls">
+                    <button class="clock-btn active" onclick="setClockFormat('24')">
+                        <i class="fas fa-clock"></i>
+                        24 ساعة
+                    </button>
+                    <button class="clock-btn" onclick="setClockFormat('12')">
+                        <i class="fas fa-clock"></i>
+                        12 ساعة
+                    </button>
+                    <button class="clock-btn" onclick="toggleSeconds()">
+                        <i class="fas fa-stopwatch"></i>
+                        الثواني
+                    </button>
+                    <button class="clock-btn" onclick="startStopwatch()">
+                        <i class="fas fa-play"></i>
+                        كرونومتر
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== BACKGROUND ANIMATION ====================
+        function createBackgroundCubes() {
+            const container = document.getElementById('bgAnimation');
+            for (let i = 0; i < 20; i++) {
+                const cube = document.createElement('div');
+                cube.className = 'cube';
+                cube.style.left = Math.random() * 100 + '%';
+                cube.style.top = Math.random() * 100 + '%';
+                cube.style.animationDelay = Math.random() * 15 + 's';
+                cube.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(cube);
+            }
+        }
+        createBackgroundCubes();
+
+        // ==================== CALCULATOR ====================
+        let calcValue = '0';
+        let calcHistory = '';
+        let calcWaitingForOperand = false;
+
+        function updateCalcDisplay() {
+            document.getElementById('calcDisplay').textContent = calcValue;
+            document.getElementById('calcHistory').textContent = calcHistory;
+        }
+
+        function appendCalc(value) {
+            if (calcWaitingForOperand && !isNaN(value)) {
+                calcValue = value;
+                calcWaitingForOperand = false;
+            } else {
+                if (calcValue === '0' && value !== '.') {
+                    calcValue = value;
+                } else {
+                    calcValue += value;
+                }
+            }
+            updateCalcDisplay();
+        }
+
+        function clearCalc() {
+            calcValue = '0';
+            calcHistory = '';
+            calcWaitingForOperand = false;
+            updateCalcDisplay();
+        }
+
+        function calculate() {
+            try {
+                // Replace Arabic operators with English for eval
+                let expression = calcValue.replace(/×/g, '*').replace(/÷/g, '/');
+                let result = eval(expression);
+                
+                // Format result
+                if (!Number.isInteger(result)) {
+                    result = result.toFixed(2);
+                }
+                
+                calcHistory = calcValue + ' =';
+                calcValue = String(result);
+                calcWaitingForOperand = true;
+                updateCalcDisplay();
+            } catch (error) {
+                calcValue = 'خطأ';
+                calcWaitingForOperand = true;
+                updateCalcDisplay();
+                setTimeout(clearCalc, 1500);
+            }
+        }
+
+        // Keyboard support for calculator
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') appendCalc(e.key);
+            if (e.key === '.') appendCalc('.');
+            if (e.key === '+') appendCalc('+');
+            if (e.key === '-') appendCalc('-');
+            if (e.key === '*') appendCalc('*');
+            if (e.key === '/') appendCalc('/');
+            if (e.key === 'Enter' || e.key === '=') calculate();
+            if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') clearCalc();
+            if (e.key === 'Backspace') {
+                calcValue = calcValue.length > 1 ? calcValue.slice(0, -1) : '0';
+                updateCalcDisplay();
+            }
+        });
+
+        // ==================== CALENDAR ====================
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        const monthNames = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+        const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+        // Sample events data
+        const eventsData = {
+            '2024-12-25': [
+                { title: 'عيد الميلاد', type: 'holiday', icon: 'fa-gift' },
+                { title: 'إجازة رسمية', type: 'holiday', icon: 'fa-calendar-check' }
+            ],
+            '2024-12-31': [
+                { title: 'رأس السنة', type: 'holiday', icon: 'fa-party-horn' }
+            ],
+            '2025-01-01': [
+                { title: 'بداية العام الدراسي', type: 'academic', icon: 'fa-school' }
+            ]
+        };
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            document.getElementById('calendarMonthYear').textContent = 
+                `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            // Day headers
+            dayNames.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+            
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = daysInPrevMonth - i;
+                grid.appendChild(day);
+            }
+            
+            // Current month days
+            const today = new Date();
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+                
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                
+                if (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    day.classList.add('today');
+                }
+                
+                if (i === selectedDate.getDate() && month === selectedDate.getMonth() && year === selectedDate.getFullYear()) {
+                    day.classList.add('selected');
+                }
+                
+                if (eventsData[dateStr]) {
+                    day.classList.add('has-event');
+                }
+                
+                day.onclick = () => selectDate(i);
+                grid.appendChild(day);
+            }
+            
+            // Next month days
+            const remainingDays = 42 - (firstDay + daysInMonth);
+            for (let i = 1; i <= remainingDays; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = i;
+                grid.appendChild(day);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(day) {
+            selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            renderCalendar();
+            showEvents();
+        }
+
+        function showEvents() {
+            const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+            const eventsContainer = document.getElementById('calendarEvents');
+            
+            if (eventsData[dateStr]) {
+                let html = '<h4 style="margin-bottom: 15px; color: var(--accent-cyan);">فعاليات اليوم:</h4>';
+                eventsData[dateStr].forEach(event => {
+                    html += `
+                        <div class="event-item">
+                            <i class="fas ${event.icon}"></i>
+                            <span>${event.title}</span>
+                            <span style="margin-right: auto; font-size: 0.8rem; color: var(--text-secondary);">
+                                ${event.type === 'holiday' ? 'عطلة' : 'أكاديمي'}
+                            </span>
+                        </div>
+                    `;
+                });
+                eventsContainer.innerHTML = html;
+            } else {
+                eventsContainer.innerHTML = `
+                    <div style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        <i class="fas fa-calendar-day" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        لا توجد فعاليات في ${selectedDate.getDate()} ${monthNames[selectedDate.getMonth()]}
+                    </div>
+                `;
+            }
+        }
+
+        // ==================== CLOCK ====================
+        let clockFormat = '24';
+        let showSeconds = true;
+        let stopwatchInterval;
+        let stopwatchTime = 0;
+        let stopwatchRunning = false;
+
+        function updateClock() {
+            const now = new Date();
+            
+            // Main time
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'م' : 'ص';
+            
+            if (clockFormat === '12') {
+                hours = hours % 12;
+                hours = hours ? hours : 12;
+            }
+            
+            const timeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+            const secondsStr = String(seconds).padStart(2, '0');
+            
+            document.getElementById('clockTime').textContent = timeStr;
+            document.getElementById('clockSeconds').textContent = secondsStr;
+            
+            // Date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('clockDate').textContent = now.toLocaleDateString('ar-EG', options);
+            
+            // Timezones
+            updateTimezone('tzCairo', 'Africa/Cairo');
+            updateTimezone('tzMecca', 'Asia/Riyadh');
+            updateTimezone('tzLondon', 'Europe/London');
+            updateTimezone('tzNewYork', 'America/New_York');
+        }
+
+        function updateTimezone(elementId, timezone) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-US', { 
+                timeZone: timezone, 
+                hour12: clockFormat === '12',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById(elementId).textContent = timeStr;
+        }
+
+        function setClockFormat(format) {
+            clockFormat = format;
+            document.querySelectorAll('.clock-btn').forEach(btn => {
+                if (btn.textContent.includes('24') || btn.textContent.includes('12')) {
+                    btn.classList.remove('active');
+                }
+            });
+            event.target.closest('.clock-btn').classList.add('active');
+            updateClock();
+        }
+
+        function toggleSeconds() {
+            showSeconds = !showSeconds;
+            document.getElementById('clockSeconds').style.display = showSeconds ? 'block' : 'none';
+            event.target.closest('.clock-btn').classList.toggle('active');
+        }
+
+        function startStopwatch() {
+            if (stopwatchRunning) {
+                clearInterval(stopwatchInterval);
+                stopwatchRunning = false;
+                event.target.innerHTML = '<i class="fas fa-play"></i> كرونومتر';
+            } else {
+                stopwatchRunning = true;
+                event.target.innerHTML = '<i class="fas fa-stop"></i> إيقاف';
+                stopwatchInterval = setInterval(() => {
+                    stopwatchTime += 10;
+                    const mins = Math.floor(stopwatchTime / 60000);
+                    const secs = Math.floor((stopwatchTime % 60000) / 1000);
+                    const ms = Math.floor((stopwatchTime % 1000) / 10);
+                    document.getElementById('clockTime').textContent = 
+                        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(ms).padStart(2, '0')}`;
+                }, 10);
+            }
+        }
+
+        // Initialize clock
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Initialize calendar
+        renderCalendar();
+        showEvents();
+
+        // ==================== KEYBOARD SHORTCUTS ====================
+        document.addEventListener('keydown', (e) => {
+            // Calculator shortcuts
+            if (e.ctrlKey && e.key === 'c') {
+                e.preventDefault();
+                clearCalc();
+            }
+            
+            // Calendar shortcuts
+            if (e.ctrlKey && e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeMonth(1);
+            }
+            if (e.ctrlKey && e.key === 'ArrowRight') {
+                e.preventDefault();
+                changeMonth(-1);
+            }
+        });
+
+        // ==================== UTILITIES ====================
+        function showToast(message) {
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--accent-cyan);
+                color: var(--primary-bg);
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-weight: 600;
+                z-index: 10000;
+                animation: slideDown 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Add animation keyframes dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translate(-50%, -100%); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

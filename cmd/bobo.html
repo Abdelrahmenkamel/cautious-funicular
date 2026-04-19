@@ -1,0 +1,293 @@
+<div class="database-divider"></div>
+
+<div class="books-grid">
+
+    <!-- Book 1 -->
+    <div class="book-card">
+        <div class="book-icon"><i class="fas fa-pen-nib"></i></div>
+        <div class="book-title">Epic Content Marketing</div>
+        <div class="book-author">Joe Pulizzi</div>
+
+        <p>
+            📘 يركز على تسويق المحتوى كأحد أهم أساليب التسويق الرقمي.
+            <br><br>
+            يشرح:
+            <br>• إنشاء محتوى جذاب  
+            <br>• بناء علاقة طويلة الأمد مع العملاء  
+            <br>• جذب العملاء دون بيع مباشر  
+            <br>• رفع التفاعل الرقمي  
+        </p>
+
+        <div class="book-actions">
+            <a href="https://example.com/epic-content-marketing" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/epic-content-marketing.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+
+        <span class="db-badge">استراتيجية المحتوى 👍</span>
+    </div>
+
+    <!-- Book 2 -->
+    <div class="book-card">
+        <div class="book-icon"><i class="fas fa-hashtag"></i></div>
+        <div class="book-title">Jab, Jab, Jab, Right Hook</div>
+        <div class="book-author">Gary Vaynerchuk</div>
+
+        <p>
+            📘 استراتيجيات التسويق عبر وسائل التواصل الاجتماعي.
+            <br><br>
+            يغطي:
+            <br>• بناء محتوى مناسب لكل منصة  
+            <br>• استراتيجيات Facebook  
+            <br>• Instagram  
+            <br>• Twitter  
+            <br>• تحقيق أقصى تأثير للحملات  
+        </p>
+
+        <div class="book-actions">
+            <a href="https://example.com/jab-jab-jab-right-hook" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/jab-jab-jab-right-hook.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+
+        <span class="db-badge">Social Media 🚀</span>
+    </div>
+
+    <!-- Book 3 -->
+    <div class="book-card">
+        <div class="book-icon"><i class="fas fa-coins"></i></div>
+        <div class="book-title">Get Rich Click!</div>
+        <div class="book-author">Marc Ostrofsky</div>
+
+        <p>
+            📘 كتاب شامل للنماذج التجارية عبر الإنترنت.
+            <br><br>
+            يشرح:
+            <br>• الإعلانات الرقمية  
+            <br>• التجارة الإلكترونية  
+            <br>• التسويق بالعمولة  
+            <br>• استراتيجيات تحقيق الأرباح  
+        </p>
+
+        <div class="book-actions">
+            <a href="https://example.com/get-rich-click" target="_blank" class="btn btn-page">
+                <i class="fas fa-external-link-alt"></i> زيارة الصفحة
+            </a>
+            <a href="https://example.com/downloads/get-rich-click.pdf" class="btn btn-download">
+                <i class="fas fa-download"></i> تحميل الكتاب
+            </a>
+        </div>
+
+        <span class="db-badge">نماذج عمل رقمية 💰</span>
+    </div>
+
+</div>
+
+<style>
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid #eaeaea;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.book-icon {
+    font-size: 2.5em;
+    color: #4a6cf7;
+    margin-bottom: 15px;
+}
+
+.book-title {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 5px;
+}
+
+.book-author {
+    color: #718096;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.book-card p {
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}
+
+.book-actions {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+}
+
+.btn-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-page:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-download {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+}
+
+.btn-download:hover {
+    background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.db-badge {
+    display: inline-block;
+    background: #f7f9fc;
+    color: #4a5568;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    margin-top: 10px;
+}
+
+.database-divider {
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #4CAF50);
+    margin: 40px 0;
+    border-radius: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+    
+    .book-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Animation for download button */
+@keyframes downloadPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.btn-download:hover i {
+    animation: downloadPulse 1s infinite;
+}
+
+/* Tooltip for buttons */
+.btn {
+    position: relative;
+}
+
+.btn::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 10px);
+}
+</style>
+
+<script>
+// Add download tracking and confirmation
+document.querySelectorAll('.btn-download').forEach(button => {
+    button.addEventListener('click', function(e) {
+        // Optional: Add download tracking here
+        console.log('Download started for:', this.href);
+        
+        // Optional: Show confirmation message
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i> جاري التحميل...';
+        this.style.background = 'linear-gradient(135deg, #FF9800 0%, #F57C00 100%)';
+        
+        setTimeout(() => {
+            this.innerHTML = originalText;
+            this.style.background = 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)';
+        }, 2000);
+    });
+});
+
+// Add page view tracking
+document.querySelectorAll('.btn-page').forEach(button => {
+    button.addEventListener('click', function(e) {
+        console.log('Opening page:', this.href);
+        // You can add analytics tracking here
+    });
+});
+</script>

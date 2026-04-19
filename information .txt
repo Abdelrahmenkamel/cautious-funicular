@@ -1,0 +1,11 @@
+project-folder/
+│
+├── index.html
+├── book1.html
+├── book2.html
+├── book3.html
+│
+└── pdf/
+    ├── db1.pdf
+    ├── db2.pdf
+    └── db3.pdf

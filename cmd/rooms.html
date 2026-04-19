@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز القاعات</title>
+
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f7fb;
+    padding: 20px;
+    direction: rtl;
+}
+
+h1 {
+    text-align: center;
+    color: #1a202c;
+    margin-bottom: 30px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+button:hover {
+    background: #43a047;
+}
+
+.success-message {
+    margin-top: 15px;
+    color: green;
+    text-align: center;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>حجز قاعات الدراسة</h1>
+
+<div class="container">
+    <form id="bookingForm">
+
+        <div class="form-group">
+            <label>اسم الطالب</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form-group">
+            <label>نوع القاعة</label>
+            <select required>
+                <option value="">اختر نوع القاعة</option>
+                <option>قاعة دراسة فردية</option>
+                <option>قاعة دراسة جماعية</option>
+                <option>قاعة مجهزة بشاشة عرض</option>
+                <option>قاعة مجهزة بحاسوب وإنترنت</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>الوقت</label>
+            <input type="time" required>
+        </div>
+
+        <div class="form-group">
+            <label>عدد الأشخاص (للقاعات الجماعية)</label>
+            <input type="number" min="1">
+        </div>
+
+        <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea rows="3"></textarea>
+        </div>
+
+        <button type="submit">تأكيد الحجز</button>
+
+        <div class="success-message" id="successMsg"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("successMsg").innerText = "✅ تم تسجيل الحجز بنجاح!";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
